@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Days Speaking Challenge — Her English Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF6F1;
+    --blush: #F2D9D0;
+    --rose: #C9827A;
+    --crimson: #8B3A3A;
+    --deep: #2E1A1A;
+    --gold: #C4A35A;
+    --muted: #9E7B7B;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    position: relative;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  /* Decorative background blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 300px; height: 300px; background: var(--blush); top: -80px; right: -80px; }
+  .blob-2 { width: 200px; height: 200px; background: #E8C4B4; bottom: 60px; left: -60px; }
+
+  /* SLIDE */
+  .slide {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 32px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .slide.active { display: flex; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* BRANDING */
+  .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .logo-mark {
+    width: 44px; height: 44px;
+    border: 1.5px solid var(--rose);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--crimson);
+    font-style: italic;
+  }
+
+  /* HEADINGS */
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+  h1 em { font-style: italic; color: var(--crimson); }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 10px;
+  }
+  h2 em { font-style: italic; color: var(--crimson); }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 300px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+    opacity: 0.7;
+  }
+
+  /* INSTAGRAM BADGE */
+  .insta-card {
+    background: white;
+    border: 1px solid var(--blush);
+    border-radius: 16px;
+    padding: 18px 24px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 16px rgba(139,58,58,0.06);
+  }
+  .insta-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .insta-text { text-align: left; }
+  .insta-text p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .insta-text strong { font-size: 13px; color: var(--deep); display: block; }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: var(--crimson);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(139,58,58,0.25);
+    width: 100%;
+    max-width: 280px;
+  }
+  .btn-primary:hover { background: #732E2E; transform: translateY(-1px); box-shadow: 0 6px 24px rgba(139,58,58,0.3); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--blush);
+    border-radius: 50px;
+    padding: 11px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 10px;
+  }
+  .btn-ghost:hover { border-color: var(--rose); color: var(--crimson); }
+
+  /* SPIN SLOT */
+  .spin-container {
+    width: 100%;
+    background: white;
+    border: 1px solid var(--blush);
+    border-radius: 20px;
+    padding: 10px 0;
+    overflow: hidden;
+    position: relative;
+    height: 200px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 20px rgba(139,58,58,0.07);
+  }
+
+  /* Top & bottom fade masks */
+  .spin-container::before,
+  .spin-container::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 60px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .spin-container::before { top: 0; background: linear-gradient(to bottom, white 60%, transparent); }
+  .spin-container::after  { bottom: 0; background: linear-gradient(to top, white 60%, transparent); }
+
+  /* Center highlight line */
+  .spin-highlight {
+    position: absolute;
+    top: 50%; left: 16px; right: 16px;
+    transform: translateY(-50%);
+    height: 52px;
+    border-radius: 12px;
+    background: var(--blush);
+    opacity: 0.55;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .spin-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.05s linear;
+    will-change: transform;
+  }
+
+  .spin-item {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--deep);
+    width: 100%;
+    text-align: center;
+    padding: 0 20px;
+    flex-shrink: 0;
+  }
+
+  /* Selected topic display */
+  .topic-result {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 22px 24px;
+    background: white;
+    border: 1px solid var(--blush);
+    border-radius: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 20px rgba(139,58,58,0.07);
+  }
+  .topic-result.visible { display: flex; }
+  .topic-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .topic-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--deep);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* TIMER */
+  .timer-ring-wrap {
+    position: relative;
+    width: 200px; height: 200px;
+    margin: 10px auto 28px;
+  }
+  .timer-ring-wrap svg {
+    transform: rotate(-90deg);
+    width: 200px; height: 200px;
+  }
+  .timer-bg { fill: none; stroke: var(--blush); stroke-width: 8; }
+  .timer-prog {
+    fill: none;
+    stroke: var(--crimson);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+  }
+  .timer-number {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1;
+  }
+  .timer-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-top: -20px;
+    margin-bottom: 4px;
+  }
+
+  /* NOTE AREA */
+  .note-area {
+    width: 100%;
+    background: white;
+    border: 1px solid var(--blush);
+    border-radius: 16px;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--deep);
+    resize: none;
+    height: 140px;
+    outline: none;
+    margin-bottom: 24px;
+    line-height: 1.7;
+    transition: border-color 0.2s;
+  }
+  .note-area:focus { border-color: var(--rose); }
+  .note-area::placeholder { color: #C9A8A8; }
+
+  .note-topic-pill {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--crimson);
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  /* REMINDER CARD */
+  .reminder-card {
+    background: linear-gradient(135deg, #FAF0EC, #F5E4DC);
+    border: 1px solid var(--blush);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--deep);
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+  .reminder-card span { font-size: 18px; display: block; margin-bottom: 4px; }
+
+  /* CLOSING */
+  .emoji-big { font-size: 52px; margin-bottom: 16px; display: block; }
+
+  .feeling-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 24px;
+    width: 100%;
+  }
+  .feeling-btn {
+    background: white;
+    border: 1px solid var(--blush);
+    border-radius: 50px;
+    padding: 9px 18px;
+    font-size: 13px;
+    color: var(--deep);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .feeling-btn:hover, .feeling-btn.selected {
+    background: var(--crimson);
+    color: white;
+    border-color: var(--crimson);
+  }
+
+  .day-counter {
+    display: flex;
+    gap: 6px;
+    margin: 16px auto;
+    justify-content: center;
+  }
+  .day-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--blush);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    border: 1.5px solid transparent;
+    transition: all 0.3s;
+  }
+  .day-dot.done { background: var(--crimson); color: white; border-color: var(--crimson); }
+  .day-dot.today { border-color: var(--crimson); background: white; color: var(--crimson); font-weight: 600; }
+
+  /* FLOATING EMOJIS */
+  .emoji-float {
+    position: absolute;
+    font-size: 28px;
+    animation: floatEmoji 5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+  }
+  .emoji-float:nth-child(1)  { top: 8%;  left: 6%;  animation-delay: 0s;    font-size: 32px; }
+  .emoji-float:nth-child(2)  { top: 12%; right: 8%; animation-delay: 0.8s;  font-size: 24px; }
+  .emoji-float:nth-child(3)  { top: 26%; left: 4%;  animation-delay: 1.4s;  font-size: 22px; }
+  .emoji-float:nth-child(4)  { top: 22%; right: 5%; animation-delay: 0.4s;  font-size: 30px; }
+  .emoji-float:nth-child(5)  { bottom: 28%; left: 5%;  animation-delay: 2s;  font-size: 26px; }
+  .emoji-float:nth-child(6)  { bottom: 22%; right: 6%; animation-delay: 1.2s; font-size: 28px; }
+  .emoji-float:nth-child(7)  { bottom: 14%; left: 9%;  animation-delay: 0.6s; font-size: 20px; }
+  .emoji-float:nth-child(8)  { bottom: 10%; right: 10%; animation-delay: 1.8s; font-size: 24px; }
+
+  @keyframes floatEmoji {
+    0%   { transform: translateY(0px) rotate(-4deg); }
+    50%  { transform: translateY(-12px) rotate(4deg); }
+    100% { transform: translateY(0px) rotate(-4deg); }
+  }
+
+  /* WELCOME HERO */
+  .welcome-hero {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .welcome-badge {
+    background: linear-gradient(135deg, var(--blush), #F7E8E0);
+    border: 1px solid var(--rose);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  .insta-warm-card {
+    background: white;
+    border: 1.5px solid var(--blush);
+    border-radius: 20px;
+    padding: 20px 22px;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 24px rgba(139,58,58,0.08);
+    position: relative;
+    z-index: 1;
+  }
+  .insta-warm-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .insta-warm-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .insta-warm-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--deep);
+  }
+  .insta-warm-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .insta-warm-body strong {
+    color: var(--crimson);
+    font-weight: 500;
+  }
+  .insta-handle {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--blush);
+    color: var(--crimson);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 50px;
+    letter-spacing: 0.04em;
+  }
+
+  /* SLIDE INDICATOR */
+  .slide-dots {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+  }
+  .sdot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blush);
+    transition: all 0.3s;
+  }
+  .sdot.active { background: var(--crimson); width: 18px; border-radius: 3px; }
+
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="app">
+
+  <!-- SLIDE 1: WELCOME -->
+  <div class="slide active" id="slide-1">
+    <!-- Floating emojis -->
+    <span class="emoji-float">🌸</span>
+    <span class="emoji-float">💄</span>
+    <span class="emoji-float">✨</span>
+    <span class="emoji-float">👠</span>
+    <span class="emoji-float">☕</span>
+    <span class="emoji-float">💼</span>
+    <span class="emoji-float">🌷</span>
+    <span class="emoji-float">🧠</span>
+
+    <div class="welcome-hero">
+      <div class="logo-mark">h</div>
+      <div class="welcome-badge">Her English Room</div>
+
+      <h1>7 Days<br><em>Speaking</em><br>Challenge</h1>
+      <p class="subtitle" style="margin-bottom:24px;">One topic. One minute. Every day.<br>Build your confidence, one voice at a time. 🌸</p>
+
+      <div class="insta-warm-card">
+        <div class="insta-warm-header">
+          <div class="insta-warm-icon">📸</div>
+          <div class="insta-warm-title">Before we begin, sister…</div>
+        </div>
+        <div class="insta-warm-body">
+          We'd love to have you as part of our little corner on Instagram 🌷 Come say hi, get inspired, and stay connected with this wonderful community of women learning together.
+          <br>
+          <span class="insta-handle">@her.englishroom</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="goTo(2)">I'm in, let's start! ✨</button>
+      <button class="btn-ghost" onclick="goTo(2)">Already following — continue →</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: TOPIC SPIN -->
+  <div class="slide" id="slide-2">
+    <div class="brand">Day Challenge</div>
+    <h2>Your <em>Topic</em><br>for Today</h2>
+    <p class="subtitle">Spin to reveal what you'll be speaking about!</p>
+
+    <div class="spin-container" id="spinContainer">
+      <div class="spin-highlight"></div>
+      <div class="spin-track" id="spinTrack"></div>
+    </div>
+
+    <div class="topic-result" id="topicResult">
+      <span class="topic-label">Today's topic</span>
+      <span class="topic-name" id="topicName"></span>
+    </div>
+
+    <button class="btn-primary" id="spinBtn" onclick="startSpin()">Spin the topic 🎲</button>
+    <button class="btn-ghost" id="nextBtn2" onclick="goTo(3)" style="display:none;">Got it, let's prepare →</button>
+  </div>
+
+  <!-- SLIDE 3: TAKE NOTES -->
+  <div class="slide" id="slide-3">
+    <div class="brand">Step 1 of 2</div>
+    <h2>Take a<br><em>Moment</em></h2>
+    <div class="divider"></div>
+
+    <span class="note-topic-pill" id="notePill">Loading topic…</span>
+
+    <p class="subtitle" style="margin-bottom:16px;">You have <strong>1 minute</strong> to jot down your ideas before speaking. What do you want to say?</p>
+
+    <textarea class="note-area" id="noteArea" placeholder="Write a few key points… don't overthink it 🌸"></textarea>
+
+    <div class="timer-ring-wrap">
+      <svg viewBox="0 0 200 200">
+        <circle class="timer-bg" cx="100" cy="100" r="86"/>
+        <circle class="timer-prog" id="noteRing" cx="100" cy="100" r="86"
+          stroke-dasharray="540" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-number" id="noteTimer">1:00</div>
+    </div>
+    <div class="timer-label">Note-taking time</div>
+
+    <button class="btn-primary" id="startNoteBtn" onclick="startNoteTimer()">Start 1-min prep ⏱</button>
+    <button class="btn-ghost" id="nextBtn3" onclick="goTo(4)" style="display:none;">I'm ready to speak →</button>
+  </div>
+
+  <!-- SLIDE 4: SPEAKING TIMER -->
+  <div class="slide" id="slide-4">
+    <div class="brand">Step 2 of 2</div>
+    <h2>Time to<br><em>Speak!</em></h2>
+
+    <span class="note-topic-pill" id="speakPill">Loading topic…</span>
+
+    <div class="timer-ring-wrap" style="margin-top:10px;">
+      <svg viewBox="0 0 200 200">
+        <circle class="timer-bg" cx="100" cy="100" r="86"/>
+        <circle class="timer-prog" id="speakRing" cx="100" cy="100" r="86"
+          stroke-dasharray="540" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-number" id="speakTimer">1:00</div>
+    </div>
+    <div class="timer-label" style="margin-bottom:16px;">Speaking time</div>
+
+    <div class="reminder-card">
+      <span>🎙️</span>
+      Hit <strong>record</strong> on your phone, speak for 1 minute, then <strong>send it to our WhatsApp group!</strong>
+    </div>
+
+    <button class="btn-primary" id="startSpeakBtn" onclick="startSpeakTimer()">Start speaking! 🎙️</button>
+    <button class="btn-ghost" id="nextBtn4" onclick="goTo(5)" style="display:none;">Done! See my progress →</button>
+  </div>
+
+  <!-- SLIDE 5: CLOSING -->
+  <div class="slide" id="slide-5">
+    <span class="emoji-big">🌸</span>
+    <div class="brand">Her English Room</div>
+    <h2>Good <em>Progress,</em><br>Sister!</h2>
+    <div class="divider"></div>
+
+    <div class="day-counter" id="dayCounter"></div>
+
+    <p class="subtitle">Come back tomorrow for a new topic. Consistency is your superpower! 💪</p>
+
+    <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">How did speaking feel today?</p>
+    <div class="feeling-options">
+      <button class="feeling-btn" onclick="selectFeeling(this)">😅 A bit nervous</button>
+      <button class="feeling-btn" onclick="selectFeeling(this)">😊 Pretty good!</button>
+      <button class="feeling-btn" onclick="selectFeeling(this)">🔥 I nailed it!</button>
+      <button class="feeling-btn" onclick="selectFeeling(this)">😶 Hard to say</button>
+    </div>
+
+    <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">Share how you feel with your sisters in the community! Drop a voice note or message in our group 💬</p>
+
+    <button class="btn-primary" onclick="restartChallenge()">Try another topic 🔄</button>
+  </div>
+
+</div>
+
+<!-- Slide dots -->
+<div class="slide-dots" id="slideDots">
+  <div class="sdot active"></div>
+  <div class="sdot"></div>
+  <div class="sdot"></div>
+  <div class="sdot"></div>
+  <div class="sdot"></div>
+</div>
+
+<script>
+const topics = [
+  "My morning routine",
+  "My skincare routine",
+  "A habit that changed my life",
+  "How I stay focused",
+  "My favourite self-care practice",
+  "How I manage my to-do list",
+  "Journaling: does it help?",
+  "The best advice I ever received",
+  "How sleep affects my mood",
+  "My go-to confidence boost",
+  "Foods that make me feel good",
+  "A book that changed me",
+  "My digital detox experience",
+  "How I dress when I want to feel confident",
+  "Inner beauty vs outer beauty",
+  "A day I felt truly beautiful",
+  "Reading as self-care",
+  "How I deal with a bad day",
+  "My relationship with social media",
+  "What 'glowing up' means to me"
+];
+
+let selectedTopic = "";
+let noteTimerInterval = null;
+let speakTimerInterval = null;
+let currentDay = parseInt(localStorage.getItem('her_challenge_day') || '1');
+
+// Build day counter
+function buildDayCounter() {
+  const dc = document.getElementById('dayCounter');
+  dc.innerHTML = '';
+  for (let i = 1; i <= 7; i++) {
+    const d = document.createElement('div');
+    d.className = 'day-dot' + (i < currentDay ? ' done' : (i === currentDay ? ' today' : ''));
+    d.textContent = i;
+    dc.appendChild(d);
+  }
+}
+buildDayCounter();
+
+// Navigate slides
+function goTo(n) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('slide-' + n).classList.add('active');
+  document.querySelectorAll('.sdot').forEach((d, i) => {
+    d.classList.toggle('active', i === n - 1);
+  });
+  if (n === 3) {
+    document.getElementById('notePill').textContent = selectedTopic;
+    resetNoteTimer();
+  }
+  if (n === 4) {
+    document.getElementById('speakPill').textContent = selectedTopic;
+    resetSpeakTimer();
+  }
+}
+
+// ---- SPIN ----
+let isSpinning = false;
+let spinRAF = null;
+const ITEM_H = 52;
+
+function buildTrack(extraItems) {
+  const track = document.getElementById('spinTrack');
+  track.innerHTML = '';
+  const all = [...topics, ...topics, ...topics]; // triple for scroll feel
+  all.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'spin-item';
+    el.textContent = t;
+    track.appendChild(el);
+  });
+}
+buildTrack();
+
+function startSpin() {
+  if (isSpinning) return;
+  isSpinning = true;
+  document.getElementById('topicResult').classList.remove('visible');
+  document.getElementById('nextBtn2').style.display = 'none';
+  document.getElementById('spinBtn').textContent = 'Spinning…';
+  document.getElementById('spinBtn').disabled = true;
+
+  const track = document.getElementById('spinTrack');
+  const totalItems = topics.length * 3;
+  const containerCenter = 100; // half of 200px container
+  const itemCenter = ITEM_H / 2;
+
+  let currentOffset = 0;
+  track.style.transform = `translateY(0px)`;
+
+  // Random target: land somewhere in the middle set (topics.length to topics.length*2)
+  const targetIdx = topics.length + Math.floor(Math.random() * topics.length);
+  const targetOffset = -(targetIdx * ITEM_H - containerCenter + itemCenter);
+
+  const duration = 2200;
+  const start = performance.now();
+
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = easeOutCubic(progress);
+    const currentY = eased * targetOffset;
+    track.style.transform = `translateY(${currentY}px)`;
+
+    if (progress < 1) {
+      spinRAF = requestAnimationFrame(animate);
+    } else {
+      // Done
+      const finalIdx = targetIdx % topics.length;
+      selectedTopic = topics[finalIdx];
+      document.getElementById('topicName').textContent = selectedTopic;
+      document.getElementById('topicResult').classList.add('visible');
+      document.getElementById('spinBtn').style.display = 'none';
+      document.getElementById('nextBtn2').style.display = 'block';
+      isSpinning = false;
+    }
+  }
+  spinRAF = requestAnimationFrame(animate);
+}
+
+// ---- NOTE TIMER ----
+let noteSecondsLeft = 60;
+function resetNoteTimer() {
+  clearInterval(noteTimerInterval);
+  noteSecondsLeft = 60;
+  updateRing('noteRing', 60, 60);
+  document.getElementById('noteTimer').textContent = '1:00';
+  document.getElementById('startNoteBtn').style.display = 'block';
+  document.getElementById('startNoteBtn').disabled = false;
+  document.getElementById('startNoteBtn').textContent = 'Start 1-min prep ⏱';
+  document.getElementById('nextBtn3').style.display = 'none';
+}
+
+function startNoteTimer() {
+  document.getElementById('startNoteBtn').disabled = true;
+  document.getElementById('startNoteBtn').textContent = 'Thinking… ✍️';
+  noteTimerInterval = setInterval(() => {
+    noteSecondsLeft--;
+    updateRing('noteRing', noteSecondsLeft, 60);
+    const m = Math.floor(noteSecondsLeft / 60);
+    const s = noteSecondsLeft % 60;
+    document.getElementById('noteTimer').textContent = m + ':' + String(s).padStart(2,'0');
+    if (noteSecondsLeft <= 0) {
+      clearInterval(noteTimerInterval);
+      document.getElementById('startNoteBtn').style.display = 'none';
+      document.getElementById('nextBtn3').style.display = 'block';
+    }
+  }, 1000);
+}
+
+// ---- SPEAK TIMER ----
+let speakSecondsLeft = 60;
+function resetSpeakTimer() {
+  clearInterval(speakTimerInterval);
+  speakSecondsLeft = 60;
+  updateRing('speakRing', 60, 60);
+  document.getElementById('speakTimer').textContent = '1:00';
+  document.getElementById('startSpeakBtn').style.display = 'block';
+  document.getElementById('startSpeakBtn').disabled = false;
+  document.getElementById('startSpeakBtn').textContent = 'Start speaking! 🎙️';
+  document.getElementById('nextBtn4').style.display = 'none';
+}
+
+function startSpeakTimer() {
+  document.getElementById('startSpeakBtn').disabled = true;
+  document.getElementById('startSpeakBtn').textContent = 'Speaking… 🎙️';
+  speakTimerInterval = setInterval(() => {
+    speakSecondsLeft--;
+    updateRing('speakRing', speakSecondsLeft, 60);
+    const m = Math.floor(speakSecondsLeft / 60);
+    const s = speakSecondsLeft % 60;
+    document.getElementById('speakTimer').textContent = m + ':' + String(s).padStart(2,'0');
+    if (speakSecondsLeft <= 0) {
+      clearInterval(speakTimerInterval);
+      document.getElementById('startSpeakBtn').style.display = 'none';
+      document.getElementById('nextBtn4').style.display = 'block';
+      // Advance day
+      if (currentDay < 7) {
+        currentDay++;
+        localStorage.setItem('her_challenge_day', currentDay);
+      }
+      buildDayCounter();
+    }
+  }, 1000);
+}
+
+// ---- RING HELPER ----
+function updateRing(id, left, total) {
+  const circumference = 540;
+  const offset = circumference * (1 - left / total);
+  document.getElementById(id).style.strokeDashoffset = offset;
+}
+
+// ---- FEELING ----
+function selectFeeling(btn) {
+  document.querySelectorAll('.feeling-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+// ---- RESTART ----
+function restartChallenge() {
+  buildTrack();
+  document.getElementById('topicResult').classList.remove('visible');
+  document.getElementById('spinBtn').style.display = 'block';
+  document.getElementById('spinBtn').disabled = false;
+  document.getElementById('spinBtn').textContent = 'Spin the topic 🎲';
+  document.getElementById('nextBtn2').style.display = 'none';
+  document.getElementById('noteArea').value = '';
+  goTo(2);
+}
+</script>
+</body>
+</html>
